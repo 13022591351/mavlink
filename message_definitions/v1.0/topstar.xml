@@ -19,15 +19,9 @@
         <description>Unused / disabled stream.</description>
       </entry>
       <entry value="1" name="GNSS_RTCM_TYPE_BASE">
-        <description>Static RTK base station corrections (Survey-In, Fixed Position, or CORS).</description>
+        <description>Static RTK base station, CORS, or NTRIP corrections.</description>
       </entry>
-      <entry value="2" name="GNSS_RTCM_TYPE_HEADING2">
-        <description>Dual-receiver moving-baseline heading corrections.</description>
-      </entry>
-      <entry value="3" name="GNSS_RTCM_TYPE_EXTERNAL">
-        <description>External auxiliary RTCM corrections (e.g. NTRIP feeding a ground moving base).</description>
-      </entry>
-      <entry value="4" name="GNSS_RTCM_TYPE_MOVING_BASE">
+      <entry value="2" name="GNSS_RTCM_TYPE_MOVING_BASE">
         <description>Moving-base RTK corrections from a mobile ground/ship/leader platform.</description>
       </entry>
     </enum>
@@ -42,7 +36,7 @@
       <field type="uint8_t[22]" name="channels">16 channels packed as 11-bit unsigned values (176 bits = 22 bytes).</field>
     </message>
     <message id="52701" name="GNSS_RTCM_DATA">
-      <description>Typed RTCMv3 correction transport utilizing full 255-byte MAVLink 2 payload capacity. Preserves stream classification (Base, Heading2, External, MovingBase) end-to-end into uORB gnss_rtcm. Flags layout: bit 0 = fragmented (1 if split across multiple packets), bits 1..2 = fragment ID (0..3, up to 1008 bytes per sequence), bits 3..7 = rolling 5-bit sequence ID per rtcm_type.</description>
+      <description>Typed RTCMv3 correction transport utilizing full 255-byte MAVLink 2 payload capacity. Preserves stream classification (Base or MovingBase) end-to-end into uORB gnss_rtcm. Flags layout: bit 0 = fragmented (1 if split across multiple packets), bits 1..2 = fragment ID (0..3, up to 1008 bytes per sequence), bits 3..7 = rolling 5-bit sequence ID.</description>
       <field type="uint8_t" name="rtcm_type" enum="GNSS_RTCM_TYPE">RTCMv3 correction stream type.</field>
       <field type="uint8_t" name="flags">Fragmentation and sequence bitfield (bit0: fragmented, bits1..2: frag_id, bits3..7: seq_id).</field>
       <field type="uint8_t" name="len" units="bytes">Valid RTCMv3 payload length in data (0..252).</field>
